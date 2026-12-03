@@ -1,12 +1,30 @@
 import { useParams } from "react-router";
 
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import useFetch from "../hooks/useFetch";
+import type { Movie } from "../@types/movies";
+import { useEffect, useState } from "react";
 
 function MovieDetails() {
   const { movieId } = useParams();
-  useDocumentTitle("Movie: " + movieId)
+  const { data: movie, loading, error } = useFetch<Movie>(import.meta.env.VITE_API_BASE_URL + '/movies/' + movieId);
+  const [documentTitle, setDocumentTitle] = useState("Loading");
 
-  return <div>Movie: {movieId}</div>
+  useDocumentTitle(documentTitle)
+
+  useEffect(() => {
+    if (movie) setDocumentTitle(movie.title)
+  }, [movie])
+  
+  if (loading) return <p>Loading...</p>
+  if (error) return <p>Error: {error}</p>
+
+  if (movie) return (
+    <>
+      <h1>{movie.title}</h1>
+      <p>{movie.synopsis}</p>
+    </>
+  )
 }
 
 export default MovieDetails
