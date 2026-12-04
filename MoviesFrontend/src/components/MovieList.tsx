@@ -7,7 +7,7 @@ function MovieList() {
     useFetch<Movie[]>(import.meta.env.VITE_MOVIES_API_BASE + '/api/movies');
 
   if (loading) return <p>Loading...</p>
-  if (error) return <p>Error: {error}</p>
+  if (error) return <p>Error: {error.message}</p>
 
   return (
     <ul>
