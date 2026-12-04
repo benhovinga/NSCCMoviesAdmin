@@ -1,9 +1,8 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import useFetch from "../hooks/useFetch";
 import type { Movie } from "../@types/movies";
-import { useEffect, useState } from "react";
 
 function MovieDetails() {
   const { movieId } = useParams();

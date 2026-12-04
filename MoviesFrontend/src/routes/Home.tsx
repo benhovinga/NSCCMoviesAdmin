@@ -1,5 +1,5 @@
-import useDocumentTitle from "../hooks/useDocumentTitle";
 import MovieList from "../components/MovieList";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 function Home() {
   useDocumentTitle("Home");
