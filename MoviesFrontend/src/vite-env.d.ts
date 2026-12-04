@@ -5,7 +5,7 @@ interface ViteTypeOptions {
 
 interface ImportMetaEnv {
   /** Base URL of the Movies API server */
-  readonly VITE_API_BASE_URL: string
+  readonly VITE_MOVIES_API_BASE: string
 }
 
 interface ImportMeta {
