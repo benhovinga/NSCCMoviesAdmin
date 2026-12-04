@@ -5,7 +5,7 @@ export type Movie = {
   title: string
   synopsis: string
   genreId: number
-  // audienceRatingId: number
+  audienceRatingId: number
   releaseDate: string
   director: string
   producer: string

@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 
 function MovieDetails() {
   const { movieId } = useParams();
-  const { data: movie, loading, error } = useFetch<Movie>(import.meta.env.VITE_API_BASE_URL + '/movies/' + movieId);
+  const { data: movie, loading, error } =
+    useFetch<Movie>(import.meta.env.VITE_API_BASE_URL + '/api/movies/' + movieId);
   const [documentTitle, setDocumentTitle] = useState("Loading");
 
   useDocumentTitle(documentTitle)
