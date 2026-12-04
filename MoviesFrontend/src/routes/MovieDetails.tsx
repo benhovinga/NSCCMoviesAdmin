@@ -18,7 +18,7 @@ function MovieDetails() {
   if (movie)
     return (
       <>
-        <title>{movie.title}</title>
+        <title>{movie.title + " :: " + import.meta.env.VITE_APP_NAME}</title>
         <h1>{movie.title}</h1>
         <p>{movie.synopsis}</p>
       </>
