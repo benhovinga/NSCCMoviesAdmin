@@ -1,14 +1,14 @@
 interface ViteTypeOptions {
   /** Disallow unknown keys */
-  strictImportMetaEnv: unknown
+  strictImportMetaEnv: unknown;
 }
 
 interface ImportMetaEnv {
   /** Base URL of the Movies API server */
-  readonly VITE_MOVIES_API_BASE: string
+  readonly VITE_MOVIES_API_BASE: string;
 }
 
 interface ImportMeta {
   /** Environment variables in `.env` and/or `.env.[mode]` */
-  readonly env: ImportMetaEnv
+  readonly env: ImportMetaEnv;
 }

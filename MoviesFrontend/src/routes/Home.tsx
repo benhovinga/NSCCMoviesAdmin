@@ -1,10 +1,10 @@
-import useDocumentTitle from "../hooks/useDocumentTitle"
-import MovieList from '../components/MovieList'
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import MovieList from "../components/MovieList";
 
 function Home() {
-  useDocumentTitle("Home")
+  useDocumentTitle("Home");
 
-  return <MovieList />
+  return <MovieList />;
 }
 
-export default Home
+export default Home;
