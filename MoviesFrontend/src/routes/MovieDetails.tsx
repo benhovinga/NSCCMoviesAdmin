@@ -21,6 +21,7 @@ function MovieDetails() {
         <title>{movie.title + " :: " + import.meta.env.VITE_APP_NAME}</title>
         <h1>{movie.title}</h1>
         <p>{movie.synopsis}</p>
+        <pre>{JSON.stringify(movie, null, 2)}</pre>
       </>
     );
 }
