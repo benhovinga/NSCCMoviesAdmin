@@ -12,8 +12,14 @@ export type Movie = {
   distributor: string;
   originalLanguage: string;
   posterUrl: string;
+  audienceRating: AudienceRating;
   genre: MovieGenre;
   criticReviews: CriticReview[];
+};
+
+export type AudienceRating = {
+  audienceRatingId: number;
+  title: string;
 };
 
 export type MovieGenre = {
