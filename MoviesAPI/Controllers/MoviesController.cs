@@ -22,7 +22,21 @@ namespace MoviesAPI.Controllers
         public async Task<ActionResult<IEnumerable<Movie>>> GetAllMovies()
         {
             // Get all movies from the database and return them as a list
-            var movies = await _db.QueryAsync<Movie>("SELECT * FROM Movie");
+            var sql = @"SELECT m.*, a.*, g.*
+                FROM Movie m
+                INNER JOIN AudienceRating a ON m.AudienceRatingId = a.AudienceRatingId
+                INNER JOIN Genre g ON m.GenreId = g.GenreId";
+            var movies = await _db.QueryAsync<Movie, AudienceRating, Genre, Movie>(
+                sql,
+                (movie, rating, genre) =>
+                {
+                    movie.AudienceRating = rating;
+                    movie.Genre = genre;
+
+                    return movie;
+                },
+                splitOn: "AudienceRatingId,GenreId"
+            );
 
             return Ok(movies);  // 200 OK
         }
@@ -31,25 +45,27 @@ namespace MoviesAPI.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<IEnumerable<Movie>>> GetMovieById(int id)
         {
-            // Query to get 1 movie from the database and join with Genre, CriticReview, and User
-            var sql = @"SELECT m.*, g.*, r.*, u.*
+            // Query to get 1 movie from the database and join with AudienceRating, Genre, CriticReview, and User
+            var sql = @"SELECT m.*, a.*, g.*, r.*, u.*
                 FROM Movie m
+                INNER JOIN AudienceRating a ON m.AudienceRatingId = a.AudienceRatingId
                 INNER JOIN Genre g ON m.GenreId = g.GenreId
                 LEFT OUTER JOIN CriticReview r ON m.MovieId = r.MovieId
-                INNER JOIN UserSnapshot u ON u.UserId = r.CreatedById
+                LEFT OUTER JOIN UserSnapshot u ON u.UserId = r.CreatedById
                 WHERE m.MovieId = @Id";
 
             Movie? movie = null;
 
             // Run the query
-            await _db.QueryAsync<Movie, Genre, CriticReview, User, Movie>(
+            await _db.QueryAsync<Movie, AudienceRating, Genre, CriticReview, User, Movie>(
                 sql,
-                (m, g, r, u) =>
+                (m, a, g, r, u) =>
                 {
                     if (movie == null)
                     {
-                        // Map Genre and CriticReviews to Movie
+                        // Map AudienceRating, Genre, and CriticReviews to Movie
                         movie = m;
+                        movie.AudienceRating = a;
                         movie.Genre = g;
                         movie.CriticReviews = new List<CriticReview>();
                     }
@@ -64,8 +80,8 @@ namespace MoviesAPI.Controllers
                     return movie;
                 },
                 new { Id = id },
-                splitOn: "GenreId,CriticReviewId,UserId"
-                );
+                splitOn: "AudienceRatingId,GenreId,CriticReviewId,UserId"
+            );
 
             // Return Not Found error if movie is null
             if (movie == null)

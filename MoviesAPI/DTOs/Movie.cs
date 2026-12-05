@@ -16,6 +16,7 @@
         public string PosterUrl { get; set; } = string.Empty;
 
         public Genre Genre { get; set; } = null!;
+        public AudienceRating AudienceRating { get; set; } = null!;
         public List<CriticReview> CriticReviews { get; set; } = null!;
     }
 }
