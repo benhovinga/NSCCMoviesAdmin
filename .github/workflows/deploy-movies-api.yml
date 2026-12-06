@@ -1,0 +1,29 @@
+name: Deploy MoviesAPI to Azure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'MoviesAPI/**'
+      - '.github/workflows/deploy-movies-api.yml'
+      - '.github/workflows/deploy-dotnet-app.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-dotnet-app.yml
+
+    with:
+      project-path: MoviesAPI/MoviesAPI.csproj
+      app-name: nscc-w0526480-web-movies-api
+
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZUREAPPSERVICE_CLIENTID_98EA9E4F36C840BF971D5DFFE9E9EA6A }}
+      AZURE_TENANT_ID: ${{ secrets.AZUREAPPSERVICE_TENANTID_CBB1DD79C0E247BEBADF236B55880E83 }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_3BDD2DF0DF7F4AB3897AF24B930C2326 }}

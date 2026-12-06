@@ -1,0 +1,29 @@
+name: Deploy MoviesAdmin to Azure
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'MoviesAdmin/**'
+      - '.github/workflows/deploy-movies-admin.yml'
+      - '.github/workflows/deploy-dotnet-app.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-dotnet-app.yml
+
+    with:
+      project-path: MoviesAdmin/MoviesAdmin.csproj
+      app-name: nscc-w0526480-web-movies
+
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZUREAPPSERVICE_CLIENTID_45A56DC49B814F4ABAA60E2FB81B1A2B }}
+      AZURE_TENANT_ID: ${{ secrets.AZUREAPPSERVICE_TENANTID_B1F93400FD3744B093222C66C45002ED }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_62A9A0B498DE4495B0ACC907FD06C3B2 }}
