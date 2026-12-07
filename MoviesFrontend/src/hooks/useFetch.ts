@@ -22,7 +22,7 @@ function useFetch<T>(
     async (forceRefresh: boolean = false) => {
       if (!url) return;
 
-      const id = ++requestId.current;
+      const id = requestId.current;
       const cacheKey = JSON.stringify([url, options]);
 
       // Check cache

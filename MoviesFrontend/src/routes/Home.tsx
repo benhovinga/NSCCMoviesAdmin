@@ -1,10 +1,12 @@
 import MovieList from "../components/MovieList";
+import { documentTitle } from "../utils/strings";
 
 function Home() {
   return (
     <>
-      <title>{"Home :: " + import.meta.env.VITE_APP_NAME}</title>
-
+      <title>{documentTitle("Home")}</title>
+      
+      {/* TODO: Everything */}
       <MovieList />
     </>
   );
