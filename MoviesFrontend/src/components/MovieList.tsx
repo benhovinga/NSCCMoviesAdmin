@@ -7,7 +7,7 @@ function MovieList() {
     data: movies,
     loading,
     error,
-  } = useFetch<Movie[]>(import.meta.env.VITE_MOVIES_API_BASE + "/api/movies");
+  } = useFetch<Omit<Movie, "criticReviews">[]>(import.meta.env.VITE_MOVIES_API_BASE + "/api/movies");
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
