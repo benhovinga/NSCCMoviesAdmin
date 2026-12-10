@@ -1,12 +1,11 @@
 import { useParams } from "react-router";
-import { StarIcon } from "@heroicons/react/20/solid";
 
 import type { Movie } from "../@types/movies";
 
 import useFetch from "../hooks/useFetch";
 
 import { documentTitle } from "../utils/strings";
-import { classNames } from "../utils/styles";
+import RatingStars from "../components/RatingStars";
 
 function MovieDetails() {
   const { movieId } = useParams();
@@ -39,9 +38,14 @@ function MovieDetails() {
                   <h1 className="text-2xl font-medium text-gray-900">
                     {movie.title}
                   </h1>
-                  {/* TODO: Add genre pill */}
-                  {/* TODO: Add audience rating pill */}
                   {/* TODO: Add average star rating */}
+                  <div className="pt-4">
+                    <RatingStars rating={movie.averageCriticRating} />
+                  </div>
+                  
+                  {/* TODO: Add genre pill */}
+                  
+                  {/* TODO: Add audience rating pill */}
                 </div>
 
                 {/* Movie poster */}
@@ -129,20 +133,7 @@ function MovieDetails() {
                   >
                     <div className="lg:col-span-8 lg:col-start-5 xl:col-span-9 xl:col-start-4 xl:grid xl:grid-cols-3 xl:items-start xl:gap-x-8">
                       <div className="flex items-center xl:col-span-1">
-                        <div className="flex items-center">
-                          {[0, 1, 2, 3, 4].map((rating) => (
-                            <StarIcon
-                              key={rating}
-                              aria-hidden="true"
-                              className={classNames(
-                                review.rating > rating
-                                  ? "text-yellow-400"
-                                  : "text-gray-200",
-                                "size-5 shrink-0",
-                              )}
-                            />
-                          ))}
-                        </div>
+                        <RatingStars rating={review.rating} />
                         <p className="ml-3 text-sm text-gray-700">
                           {review.rating}
                           <span className="sr-only"> out of 5 stars</span>
