@@ -14,6 +14,7 @@
         public string Distributor { get; set; } = string.Empty;
         public string OriginalLanguage { get; set; } = string.Empty;
         public string PosterUrl { get; set; } = string.Empty;
+        public double AverageCriticRating { get; set; }
 
         public Genre Genre { get; set; } = null!;
         public AudienceRating AudienceRating { get; set; } = null!;

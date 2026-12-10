@@ -22,10 +22,24 @@ namespace MoviesAPI.Controllers
         public async Task<ActionResult<IEnumerable<Movie>>> GetAllMovies()
         {
             // Get all movies from the database and return them as a list
-            var sql = @"SELECT m.*, a.*, g.*
+            var sql = @"
+                SELECT 
+                    m.*, 
+                    a.*, 
+                    g.*,
+                    (
+                        SELECT AVG(CAST(cr.Rating AS FLOAT))
+                        FROM CriticReview cr
+                        WHERE cr.MovieId = m.MovieId
+                          AND cr.IsPublished = 1
+                    ) AS AverageCriticRating
+
                 FROM Movie m
-                INNER JOIN AudienceRating a ON m.AudienceRatingId = a.AudienceRatingId
-                INNER JOIN Genre g ON m.GenreId = g.GenreId";
+                INNER JOIN AudienceRating a
+                    ON m.AudienceRatingId = a.AudienceRatingId
+                INNER JOIN Genre g
+                    ON m.GenreId = g.GenreId";
+
             var movies = await _db.QueryAsync<Movie, AudienceRating, Genre, Movie>(
                 sql,
                 (movie, rating, genre) =>
@@ -38,8 +52,9 @@ namespace MoviesAPI.Controllers
                 splitOn: "AudienceRatingId,GenreId"
             );
 
-            return Ok(movies);  // 200 OK
+            return Ok(movies);
         }
+
 
         // GET api/movies/{id}
         [HttpGet("{id:int}")]
@@ -51,6 +66,7 @@ namespace MoviesAPI.Controllers
                 INNER JOIN AudienceRating a ON m.AudienceRatingId = a.AudienceRatingId
                 INNER JOIN Genre g ON m.GenreId = g.GenreId
                 LEFT OUTER JOIN CriticReview r ON m.MovieId = r.MovieId
+                    AND r.IsPublished = 1
                 LEFT OUTER JOIN UserSnapshot u ON u.UserId = r.CreatedById
                 WHERE m.MovieId = @Id";
 
@@ -91,6 +107,37 @@ namespace MoviesAPI.Controllers
 
             // Return the movie JSON
             return Ok(movie);
+        }
+
+        // GET api/movies/summaries
+        [HttpGet("summaries")]
+        public async Task<ActionResult<IEnumerable<MovieSummary>>> GetAllMovieSummaries()
+        {
+            var sql = @"
+                SELECT
+                    m.MovieId,
+                    m.Title,
+                    m.Synopsis,
+                    m.PosterUrl,
+                    g.Title AS Genre,
+                    a.Title AS AudienceRating,
+                    COALESCE(
+                        (
+                            SELECT AVG(CAST(cr.Rating AS FLOAT))
+                            FROM CriticReview cr
+                            WHERE cr.MovieId = m.MovieId
+                              AND cr.IsPublished = 1
+                        ), 0
+                    ) AS AverageCriticRating
+                FROM Movie m
+                INNER JOIN Genre g
+                    ON m.GenreId = g.GenreId
+                INNER JOIN AudienceRating a
+                    ON m.AudienceRatingId = a.AudienceRatingId";
+
+            var movies = await _db.QueryAsync<MovieSummary>(sql);
+
+            return Ok(movies);
         }
     }
 }
