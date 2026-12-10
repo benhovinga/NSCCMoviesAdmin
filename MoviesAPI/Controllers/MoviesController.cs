@@ -24,15 +24,17 @@ namespace MoviesAPI.Controllers
             // Get all movies from the database and return them as a list
             var sql = @"
                 SELECT 
-                    m.*, 
-                    a.*, 
-                    g.*,
-                    (
-                        SELECT AVG(CAST(cr.Rating AS FLOAT))
-                        FROM CriticReview cr
-                        WHERE cr.MovieId = m.MovieId
-                          AND cr.IsPublished = 1
-                    ) AS AverageCriticRating
+                    m.*,
+                    COALESCE(
+                        (
+                            SELECT AVG(CAST(cr.Rating AS FLOAT))
+                            FROM CriticReview cr
+                            WHERE cr.MovieId = m.MovieId
+                              AND cr.IsPublished = 1
+                        ), 0
+                    ) AS AverageCriticRating,
+                    a.*,
+                    g.*
 
                 FROM Movie m
                 INNER JOIN AudienceRating a
@@ -60,14 +62,33 @@ namespace MoviesAPI.Controllers
         [HttpGet("{id:int}")]
         public async Task<ActionResult<IEnumerable<Movie>>> GetMovieById(int id)
         {
-            // Query to get 1 movie from the database and join with AudienceRating, Genre, CriticReview, and User
-            var sql = @"SELECT m.*, a.*, g.*, r.*, u.*
+            var sql = @"
+                SELECT
+                    m.*,
+                    COALESCE(
+                        (
+                            SELECT AVG(CAST(cr.Rating AS FLOAT))
+                            FROM CriticReview cr
+                            WHERE cr.MovieId = m.MovieId
+                              AND cr.IsPublished = 1
+                        ), 0
+                    ) AS AverageCriticRating,
+                    a.*,
+                    g.*,
+                    r.*,
+                    u.*
+
                 FROM Movie m
-                INNER JOIN AudienceRating a ON m.AudienceRatingId = a.AudienceRatingId
-                INNER JOIN Genre g ON m.GenreId = g.GenreId
-                LEFT OUTER JOIN CriticReview r ON m.MovieId = r.MovieId
+                INNER JOIN AudienceRating a
+                    ON m.AudienceRatingId = a.AudienceRatingId
+                INNER JOIN Genre g
+                    ON m.GenreId = g.GenreId
+                LEFT OUTER JOIN CriticReview r
+                    ON m.MovieId = r.MovieId
                     AND r.IsPublished = 1
-                LEFT OUTER JOIN UserSnapshot u ON u.UserId = r.CreatedById
+                LEFT OUTER JOIN UserSnapshot u
+                    ON u.UserId = r.CreatedById
+
                 WHERE m.MovieId = @Id";
 
             Movie? movie = null;
