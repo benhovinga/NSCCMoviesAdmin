@@ -1,4 +1,4 @@
-import type { Movie } from "../@types/movies";
+import { type MovieSummary } from "../@types/movies";
 import useFetch from "../hooks/useFetch";
 import { documentTitle } from "../utils/strings";
 import PosterGrid from "../components/PosterGrid";
@@ -8,8 +8,8 @@ function Home() {
     data: movies,
     loading,
     error,
-  } = useFetch<Omit<Movie, "criticReviews">[]>(
-    import.meta.env.VITE_MOVIES_API_BASE + "/api/movies",
+  } = useFetch<MovieSummary[]>(
+    import.meta.env.VITE_MOVIES_API_BASE + "/api/movies/summaries",
   );
 
   if (loading) return <p>Loading...</p>;

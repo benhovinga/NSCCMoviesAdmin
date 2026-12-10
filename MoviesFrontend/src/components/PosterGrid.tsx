@@ -1,20 +1,18 @@
 import { Link } from "react-router";
-import type { Movie } from "../@types/movies";
+import type { MovieSummary } from "../@types/movies";
+import RatingStars from "./RatingStars";
 
 export type PosterGridProps = {
-  movies: Pick<
-    Movie,
-    "movieId" | "title" | "posterUrl" | "audienceRating" | "genre"
-  >[];
+  movies: MovieSummary[];
 };
 
 function PosterGrid({ movies }: PosterGridProps) {
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:grid-cols-5 xl:gap-x-8">
       {movies.map((movie) => (
         <Link
           key={movie.movieId}
-          to={"/movie/" + movie.movieId}
+          to={"/movies/" + movie.movieId}
           className="group"
         >
           <img
@@ -22,12 +20,14 @@ function PosterGrid({ movies }: PosterGridProps) {
             src={movie.posterUrl}
             className="aspect-2/3 w-full overflow-hidden rounded-lg object-cover group-hover:opacity-75"
           />
-          <div className="mt-4 flex items-center justify-between text-base font-medium text-gray-900">
+          <div className="mt-4 font-medium text-gray-900">
             <h3>{movie.title}</h3>
-            <p>{movie.audienceRating.title}</p>
+          </div>
+          <div className="my-2">
+            <RatingStars rating={movie.averageCriticRating} />
           </div>
           <p className="mt-1 text-sm text-gray-500 italic">
-            {movie.genre.title}
+            {movie.audienceRating} &mdash; {movie.genre}
           </p>
         </Link>
       ))}
