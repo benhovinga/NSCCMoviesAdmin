@@ -15,6 +15,7 @@ export type Movie = {
   audienceRating: AudienceRating;
   genre: MovieGenre;
   criticReviews: CriticReview[];
+  averageCriticRating: number;
 };
 
 export type AudienceRating = {
@@ -37,3 +38,14 @@ export type CriticReview = {
   createdOn: string;
   user: User;
 };
+
+export type MovieSummary = {
+  movieId: number;
+  title: string;
+  synopsis: string;
+  posterUrl: string;
+  genre: string;
+  audienceRating: string;
+  averageCriticRating: number;
+
+}

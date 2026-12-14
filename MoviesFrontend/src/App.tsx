@@ -16,7 +16,7 @@ function App() {
       <Routes>
         <Route element={<DefaultLayout />}>
           <Route index element={<Home />} />
-          <Route path="movie/:movieId" element={<MovieDetails />} />
+          <Route path="movies/:movieId" element={<MovieDetails />} />
           
           {/* Catch-all route for 404 handling */}
           <Route path="*" element={<NotFound />} />
