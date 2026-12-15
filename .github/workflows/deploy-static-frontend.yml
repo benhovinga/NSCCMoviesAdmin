@@ -1,0 +1,69 @@
+
+name: Deploy Azure Static Web Apps
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'MoviesFrontend/**'
+      - '.github/workflows/deploy-static-frontend.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build React Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: MoviesFrontend/pnpm-lock.yaml
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Dependencies
+        working-directory: MoviesFrontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Application
+        working-directory: MoviesFrontend
+        run: pnpm build
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-build
+          path: MoviesFrontend/dist
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to Azure
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-build
+          path: dist
+
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_ZEALOUS_POND_04BD21D0F }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
