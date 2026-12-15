@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins(
                 "http://localhost:5173",  // Local development
-                "https://production.example.com"  // Production URL
+                "https://zealous-pond-04bd21d0f.4.azurestaticapps.net/"  // Production URL
             )
             .AllowAnyHeader()
             .AllowAnyMethod();
